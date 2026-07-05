@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeVault // Album Finder & Catalog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen">
+
+  <!-- Navigation -->
+  <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+        VibeVault <span class="text-xs font-mono text-slate-500">v1.0</span>
+      </h1>
+      <span class="text-xs font-mono bg-slate-800 text-slate-300 px-3 py-1 rounded-full border border-slate-700">Connected to local API</span>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <!-- Left 2 Columns: Search & Discovery Engine -->
+    <section class="lg:col-span-2 space-y-6">
+      <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-800">
+        <h2 class="text-lg font-semibold mb-2">Search Spotify</h2>
+        <p class="text-sm text-slate-400 mb-4">Query albums to clean, transform, and map to your local collection database.</p>
+        
+        <form id="search-form" class="flex gap-2">
+          <input type="text" id="search-input" placeholder="Search by album title or artist name..." 
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+          <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-sm font-medium px-6 py-3 rounded-xl transition-colors">
+            Search
+          </button>
+        </form>
+      </div>
+
+      <!-- Results Grid -->
+      <div id="search-results" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Live search injection will go here -->
+        <div class="col-span-full text-center py-12 text-slate-500 text-sm font-mono">
+          Enter a query above to explore Spotify data.
+        </div>
+      </div>
+    </section>
+
+    <!-- Right 1 Column: MongoDB Saved Catalog Container -->
+    <section class="bg-slate-950 rounded-2xl p-6 border border-slate-800 self-start space-y-4">
+      <div class="border-b border-slate-800 pb-4">
+        <h2 class="text-lg font-semibold">My Vault Catalog</h2>
+        <p class="text-xs text-slate-400 mt-1">Aggregated collections fetched straight from MongoDB.</p>
+      </div>
+
+      <div id="catalog-list" class="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+        <!-- Saved database cards will render here -->
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
